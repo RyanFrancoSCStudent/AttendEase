@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Add Attendance</title>
+</head>
+
+
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 40px;
+    text-align: center;
+  }
+
+ h1, p {
+	color: #d9d0b4;
+}
+
+header {
+	background-color: #666b5e;
+	color: white;
+	margin: 10px;
+}
+
+  form {
+  	
+    background-color: white;
+    width: 450px;
+    margin: auto; 
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    text-align: left;
+   
+     
+   
+  }
+
+  label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+
+  .button-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  input[type="submit"], a {
+    flex: 1;
+    text-align: center;
+    background-color: #d9d0b4;
+    color: #666b5e;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+  
+  }
+
+  input[type="submit"]:hover, a:hover {
+    background-color: #f1ddbf;
+  }
+
+  a.home {
+    background-color: #28a745;
+    color: white;
+  }
+
+  a.home:hover {
+    background-color: #1e7e34;
+  }
+</style>
+
+<body>
+<header>
+	<h1> Add Attendance </h1>
+	<p> *When adding a new student please use the submit button* <br><br> *Only use Update when redirected to this page* </p>
+</header>
+
+
+
+	<form method="post" th:action="@{/insertAttendance}"
+		th:object="${attendance}">
+		<input type="hidden" th:field="*{id}" /> Student Name: <input
+			type="text" th:field="*{studentName}" required /><br> <br>
+		Student ID: <input type="text" th:field="*{studentId}" required /><br>
+		<br> Date: <input type="date" th:field="*{date}" required /><br>
+		<br> Status: <select th:field="*{status}" required>
+			<option value="">Select Status</option>
+			<option value="Present">Present</option>
+			<option value="Absent">Absent</option>
+			<option value="Late">Late</option>
+			<option value="Excused">Excused</option>
+		</select><br> <br> Remarks: <input type="text" th:field="*{remarks}" /><br>
+		<br> <input type="submit" value="Submit" /> <input type="submit"
+			value="update" th:formaction="@{/updateAttendance}" /> 
+			
+		
+	</form>
+	<br>
+	<br>
+	<br>
+	<a href="/">Go Home</a>
+
+</body>
+</html>
